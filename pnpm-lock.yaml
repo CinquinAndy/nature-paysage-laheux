@@ -12,8 +12,8 @@ importers:
         specifier: 4.0.128
         version: 4.0.128(zod@4.1.12)
       '@paper-design/shaders-react':
-        specifier: 0.0.82
-        version: 0.0.82(@types/react@19.3.3)(react@19.3.1)
+        specifier: 0.0.84
+        version: 0.0.84(@types/react@19.3.3)(react@19.3.1)
       '@payloadcms/db-mongodb':
         specifier: 3.90.2
         version: 3.90.2(@aws-sdk/credential-providers@3.901.0)(payload@3.90.2(graphql@16.14.2)(typescript@7.0.2))
@@ -1823,8 +1823,8 @@ packages:
   '@oxc-project/types@0.156.0':
     resolution: {integrity: sha512-1Duyg48TdJNdyhEB8Xn1L36bT9Pv6GUtlKjHxOys8xkaF/rQq3XJE+bAurSK/AgIz5mGFsb77cn9Pb20+WCScw==}
 
-  '@paper-design/shaders-react@0.0.82':
-    resolution: {integrity: sha512-DSPvsCgqagN23sYJP4vB9UpKj0IM6Aq9DOulI8c6ByHdDD6mIKRCNN6tqHK1FDdzCEQNz0dstlRtcdImAWcqqQ==}
+  '@paper-design/shaders-react@0.0.84':
+    resolution: {integrity: sha512-Lq7OsitcVnDpZAFzZN3SPWYI9vfuQFsj9o7vmHPWDOLOmiwTFYyGOx7+yngc9+M2zjohn5nNME/SVdbXLIxVrw==}
     peerDependencies:
       '@types/react': ^18 || ^19
       react: ^18 || ^19
@@ -1832,8 +1832,8 @@ packages:
       '@types/react':
         optional: true
 
-  '@paper-design/shaders@0.0.82':
-    resolution: {integrity: sha512-eCxYQrrCxRVc4KG8sLSQecsq8Ymstbaq/FqZjq/fhOa6UiR1ZZfdMO5IJpHmwL0GYmfzvZVQ4l8ZOLux0uLVdg==}
+  '@paper-design/shaders@0.0.84':
+    resolution: {integrity: sha512-Ujcxv+nMB6Mvp7Ew3fRWU/QtEXSxR4KOZTKrgMkVV7Q66EEuDlhpFasbMcmIs9Qd2mzfnIGDxpYCTS0Q1gdQxA==}
 
   '@payloadcms/db-mongodb@3.90.2':
     resolution: {integrity: sha512-5fpA5bQAG/5/ZplD27EWnTyZR6ZUrgRhBcJdCrw+9MKWGZwXtXrzah1xWngBwVhC7QNVkgxOwKuwLE2jcDqIHg==}
@@ -7222,14 +7222,14 @@ snapshots:
 
   '@oxc-project/types@0.156.0': {}
 
-  '@paper-design/shaders-react@0.0.82(@types/react@19.3.3)(react@19.3.1)':
+  '@paper-design/shaders-react@0.0.84(@types/react@19.3.3)(react@19.3.1)':
     dependencies:
-      '@paper-design/shaders': 0.0.82
+      '@paper-design/shaders': 0.0.84
       react: 19.3.1
     optionalDependencies:
       '@types/react': 19.3.3
 
-  '@paper-design/shaders@0.0.82': {}
+  '@paper-design/shaders@0.0.84': {}
 
   '@payloadcms/db-mongodb@3.90.2(@aws-sdk/credential-providers@3.901.0)(payload@3.90.2(graphql@16.14.2)(typescript@7.0.2))':
     dependencies:
