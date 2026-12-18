@@ -19,7 +19,7 @@
 	},
 	"dependencies": {
 		"@ai-sdk/google": "4.0.139",
-		"@paper-design/shaders-react": "0.0.82",
+		"@paper-design/shaders-react": "0.0.84",
 		"@payloadcms/db-mongodb": "3.97.0",
 		"@payloadcms/db-postgres": "3.97.0",
 		"@payloadcms/next": "3.97.0",
