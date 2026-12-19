@@ -1,19 +1,33 @@
 {
 	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
 	"extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
-	"minimumReleaseAge": "3 days",
 	"internalChecksFilter": "strict",
 	"prConcurrentLimit": 0,
 	"osvVulnerabilityAlerts": true,
 	"vulnerabilityAlerts": {
 		"enabled": true,
-		"minimumReleaseAge": null
+		"minimumReleaseAge": null,
+		"labels": ["security"]
+	},
+	"minimumReleaseAgePackageManagerSync": true,
+	"lockFileMaintenance": {
+		"enabled": true,
+		"minimumReleaseAge": "3 days",
+		"automerge": true,
+		"automergeType": "pr",
+		"automergeStrategy": "squash"
 	},
 	"constraints": {
 		"pnpm": "10.34.10"
 	},
 	"packageRules": [
 		{
+			"description": "Délai d'adoption de 3 jours pour toute mise à jour. Posé ici et non à la racine : avec minimumReleaseAgePackageManagerSync, un délai à la racine serait aussi passé à pnpm pour chaque mise à jour, et pnpm refuserait alors le lockfile entier dès qu'un paquet déjà verrouillé a moins de 3 jours (après un correctif de sécurité, par exemple). Le rafraîchissement du lockfile porte son propre délai, que pnpm applique aux dépendances indirectes.",
+			"matchPackageNames": ["*"],
+			"minimumReleaseAge": "3 days"
+		},
+		{
+			"description": "Paquets en version 1.0 ou plus : correctifs et mineures fusionnés seuls, CI verte.",
 			"matchUpdateTypes": ["minor", "patch"],
 			"matchCurrentVersion": "!/^0/",
 			"automerge": true,
@@ -21,8 +35,18 @@
 			"automergeStrategy": "squash"
 		},
 		{
+			"description": "Paquets en 0.x : seul un correctif est fusionné seul, une mineure attend une personne.",
+			"matchUpdateTypes": ["patch"],
+			"matchCurrentVersion": "/^0\\./",
+			"automerge": true,
+			"automergeType": "pr",
+			"automergeStrategy": "squash"
+		},
+		{
+			"description": "Versions majeures : PR ouverte pour que la CI se prononce, jamais fusionnée seule.",
 			"matchUpdateTypes": ["major"],
-			"automerge": false
+			"automerge": false,
+			"addLabels": ["major"]
 		}
 	]
 }

@@ -9,3 +9,5 @@ node_modules
 .vscode
 .cursorignore
 .deployment-id
+# CI-only scripts (test database seed, smoke test).
+ci
