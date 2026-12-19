@@ -1,5 +1,6 @@
 import { revalidatePath } from 'next/cache'
 import { type NextRequest, NextResponse } from 'next/server'
+import { secretsMatch } from '@/lib/security/secret'
 
 /**
  * API Route pour la revalidation ISR (Incremental Static Regeneration)
@@ -23,8 +24,8 @@ export async function POST(request: NextRequest) {
 
 		// Vérifier le secret de revalidation
 		// Sans REVALIDATE_SECRET, un corps sans secret passait (undefined === undefined) : refus.
-		const expected = process.env.REVALIDATE_SECRET
-		if (!expected || secret !== expected) {
+		// Comparaison en temps constant.
+		if (!secretsMatch(secret, process.env.REVALIDATE_SECRET)) {
 			return NextResponse.json({ message: 'Invalid token' }, { status: 401 })
 		}
 

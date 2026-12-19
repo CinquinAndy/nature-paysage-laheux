@@ -1,6 +1,7 @@
 import config from '@payload-config'
 import { type NextRequest, NextResponse } from 'next/server'
 import { getPayload } from 'payload'
+import { secretsMatch } from '@/lib/security/secret'
 
 interface HealthCheckResult {
 	status: 'healthy' | 'unhealthy' | 'degraded'
@@ -13,13 +14,12 @@ interface HealthCheckResult {
 	}
 }
 
-export async function GET(request: NextRequest) {
-	// Les détails (vars manquantes, temps de réponse DB/Payload) ne sont exposés
-	// qu'avec le bon secret. Sinon on ne renvoie que le statut global, ce qui
-	// suffit aux moniteurs d'uptime tout en évitant de divulguer l'infra.
-	const providedSecret = request.nextUrl.searchParams.get('secret') || request.headers.get('x-health-secret') || ''
-	const detailed = Boolean(process.env.REVALIDATE_SECRET) && providedSecret === process.env.REVALIDATE_SECRET
+// Un appel anonyme initialise Payload, interroge la base et écrit dans le journal : le résultat est gardé
+// quelques secondes pour qu'une rafale d'appels ne coûte qu'un seul contrôle.
+const CACHE_MS = 10_000
+let lastCheck: { at: number; result: HealthCheckResult } | null = null
 
+async function runHealthCheck(): Promise<HealthCheckResult> {
 	const timestamp = new Date().toISOString()
 	console.log(`[${timestamp}] [HEALTH_CHECK] Starting health check...`)
 
@@ -128,10 +128,27 @@ export async function GET(request: NextRequest) {
 
 	console.log(`[${timestamp}] [HEALTH_CHECK] Health check completed: ${result.status}`)
 
+	return result
+}
+
+export async function GET(request: NextRequest) {
+	// Les détails (vars manquantes, temps de réponse DB/Payload) ne sont exposés
+	// qu'avec le bon secret. Sinon on ne renvoie que le statut global, ce qui
+	// suffit aux moniteurs d'uptime tout en évitant de divulguer l'infra.
+	// Le secret ne se lit que dans l'en-tête `x-health-secret` : dans l'adresse (`?secret=`), il finirait dans les
+	// journaux d'accès du proxy. HEALTH_SECRET s'il est défini, sinon REVALIDATE_SECRET.
+	const expectedSecret = process.env.HEALTH_SECRET || process.env.REVALIDATE_SECRET
+	const detailed = secretsMatch(request.headers.get('x-health-secret'), expectedSecret)
+
+	if (!lastCheck || Date.now() - lastCheck.at > CACHE_MS) {
+		lastCheck = { at: Date.now(), result: await runHealthCheck() }
+	}
+	const { result } = lastCheck
+
 	const statusCode = result.status === 'healthy' ? 200 : result.status === 'degraded' ? 207 : 503
 
 	// Sans secret : uniquement le statut global (pas de détails d'infra).
-	const body = detailed ? result : { status: result.status, timestamp }
+	const body = detailed ? result : { status: result.status, timestamp: result.timestamp }
 
 	return NextResponse.json(body, { status: statusCode })
 }

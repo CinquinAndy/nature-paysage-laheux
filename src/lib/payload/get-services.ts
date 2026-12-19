@@ -21,7 +21,11 @@ export async function getFeaturedServices(count: number = 6): Promise<Service[]>
 	return getServices(count)
 }
 
-export async function getServiceBySlug(slug: string): Promise<Service> {
+/**
+ * `null` quand aucune prestation ne porte ce slug : la page répond alors 404 (`notFound()`).
+ * Une prestation trouvée mais incomplète reste une erreur.
+ */
+export async function getServiceBySlug(slug: string): Promise<Service | null> {
 	const payload = await getPayload({
 		config: configPromise,
 	})
@@ -38,7 +42,7 @@ export async function getServiceBySlug(slug: string): Promise<Service> {
 	})
 
 	if (result.docs.length === 0) {
-		throw new Error(`Service not found: ${slug}. Please check the slug or create the service in Payload CMS.`)
+		return null
 	}
 
 	const service = result.docs[0] as Service
