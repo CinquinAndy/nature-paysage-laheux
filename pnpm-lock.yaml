@@ -12,8 +12,8 @@ importers:
   .:
     dependencies:
       '@ai-sdk/google':
-        specifier: 4.0.139
-        version: 4.0.139(zod@4.6.7)
+        specifier: 4.0.143
+        version: 4.0.143(zod@4.6.7)
       '@paper-design/shaders-react':
         specifier: 0.0.82
         version: 0.0.82(@types/react@19.3.4)(react@19.3.1)
@@ -204,14 +204,14 @@ packages:
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
 
-  '@ai-sdk/google@4.0.139':
-    resolution: {integrity: sha512-VXhPsCwVp/vX5RRCR00/Y3i0l77QiKBW/2ZAHGBOrQAZAAlC05VnPBQoqN1o82rmW7Yq4qF3z6sGTdpEJ5TzWg==}
+  '@ai-sdk/google@4.0.143':
+    resolution: {integrity: sha512-0iay066lDC8aCzv+q+10RzuUqLnyD/SY5fRgyEcgoNSwIiFHkVGpsqXq31IFLMC+PJNadx50JTRaUq5jVhtTfw==}
     engines: {node: '>=22'}
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
 
-  '@ai-sdk/provider-utils@5.0.92':
-    resolution: {integrity: sha512-Eg94P7wF2/iaVn5hYcpbfCbvy+6PO9e7srTQS9+6sx/rXyzcP00iOrTz4inRjfsV5m+csThYt5jg6WR04GLY/g==}
+  '@ai-sdk/provider-utils@5.0.94':
+    resolution: {integrity: sha512-ssahqh7KLM2iph6modE1FEYnkL2gV9L4vk9Gp9CEU3RwQCxWpvVjM5EnPRkcTNMwT4I2xjQvVnEF0UJpRMRXIQ==}
     engines: {node: '>=22'}
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
@@ -222,8 +222,8 @@ packages:
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
 
-  '@ai-sdk/provider@4.0.40':
-    resolution: {integrity: sha512-NtOF+ZFG6L1LIADoPAWy3yKMJgUOMlnB26eF/Qo9G5rMT6QkorqjJ03jX+i0t0Qm8fpC6ZkL7cInn92r6cmngA==}
+  '@ai-sdk/provider@4.0.42':
+    resolution: {integrity: sha512-hfYfaDo18341zYMhsVHZdM6B0RpLxts4Cc45855/PI+LGRVIbebPvpqpsbGtHpMOsL3hMHw8EKDG+wXPinl0vw==}
     engines: {node: '>=22'}
 
   '@ai-sdk/provider@4.0.43':
@@ -4895,6 +4895,7 @@ packages:
 
   tw-animate-css@1.4.0:
     resolution: {integrity: sha512-7bziOlRqH0hJx80h/3mbicLW7o8qLsH5+RaLR2t+OHM3D0JlWGODQKQ4cxbK7WlvmUxpcj6Kgu6EKqjrGFe3QQ==}
+    deprecated: Versions prior to 1.5.0 are no longer maintained. Please update to version 1.5.0+
 
   type-fest@5.5.0:
     resolution: {integrity: sha512-PlBfpQwiUvGViBNX84Yxwjsdhd1TUlXr6zjX7eoirtCPIr08NAmxwa+fcYBTeRQxHo9YC9wwF3m9i700sHma8g==}
@@ -5151,15 +5152,15 @@ snapshots:
       '@vercel/oidc': 6.0.3
       zod: 4.6.7
 
-  '@ai-sdk/google@4.0.139(zod@4.6.7)':
+  '@ai-sdk/google@4.0.143(zod@4.6.7)':
     dependencies:
-      '@ai-sdk/provider': 4.0.40
-      '@ai-sdk/provider-utils': 5.0.92(zod@4.6.7)
+      '@ai-sdk/provider': 4.0.42
+      '@ai-sdk/provider-utils': 5.0.94(zod@4.6.7)
       zod: 4.6.7
 
-  '@ai-sdk/provider-utils@5.0.92(zod@4.6.7)':
+  '@ai-sdk/provider-utils@5.0.94(zod@4.6.7)':
     dependencies:
-      '@ai-sdk/provider': 4.0.40
+      '@ai-sdk/provider': 4.0.42
       '@standard-schema/spec': 1.1.0
       '@workflow/serde': 4.1.0
       eventsource-parser: 3.1.1
@@ -5173,7 +5174,7 @@ snapshots:
       eventsource-parser: 3.1.1
       zod: 4.6.7
 
-  '@ai-sdk/provider@4.0.40':
+  '@ai-sdk/provider@4.0.42':
     dependencies:
       json-schema: 0.4.0
 
