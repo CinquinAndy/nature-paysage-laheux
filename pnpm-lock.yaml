@@ -15,8 +15,8 @@ importers:
         specifier: 4.0.143
         version: 4.0.143(zod@4.6.7)
       '@paper-design/shaders-react':
-        specifier: 0.0.82
-        version: 0.0.82(@types/react@19.3.4)(react@19.3.1)
+        specifier: 0.0.84
+        version: 0.0.84(@types/react@19.3.4)(react@19.3.1)
       '@payloadcms/db-postgres':
         specifier: 3.97.0
         version: 3.97.0(payload@3.97.0(graphql@16.14.2)(typescript@7.0.2))
@@ -1768,8 +1768,8 @@ packages:
   '@oxc-project/types@0.163.0':
     resolution: {integrity: sha512-qhrnX/CaAe5hmDfzReWpZifJ7hJ7hfR4ChsDF355GjyoQAJjB2wXy5aFvJqpNCu1sEevUO45REl7JgtF1X+y8w==}
 
-  '@paper-design/shaders-react@0.0.82':
-    resolution: {integrity: sha512-DSPvsCgqagN23sYJP4vB9UpKj0IM6Aq9DOulI8c6ByHdDD6mIKRCNN6tqHK1FDdzCEQNz0dstlRtcdImAWcqqQ==}
+  '@paper-design/shaders-react@0.0.84':
+    resolution: {integrity: sha512-Lq7OsitcVnDpZAFzZN3SPWYI9vfuQFsj9o7vmHPWDOLOmiwTFYyGOx7+yngc9+M2zjohn5nNME/SVdbXLIxVrw==}
     peerDependencies:
       '@types/react': ^18 || ^19
       react: ^18 || ^19
@@ -1777,8 +1777,8 @@ packages:
       '@types/react':
         optional: true
 
-  '@paper-design/shaders@0.0.82':
-    resolution: {integrity: sha512-eCxYQrrCxRVc4KG8sLSQecsq8Ymstbaq/FqZjq/fhOa6UiR1ZZfdMO5IJpHmwL0GYmfzvZVQ4l8ZOLux0uLVdg==}
+  '@paper-design/shaders@0.0.84':
+    resolution: {integrity: sha512-Ujcxv+nMB6Mvp7Ew3fRWU/QtEXSxR4KOZTKrgMkVV7Q66EEuDlhpFasbMcmIs9Qd2mzfnIGDxpYCTS0Q1gdQxA==}
 
   '@payloadcms/db-postgres@3.97.0':
     resolution: {integrity: sha512-ars/ks8ViVxS54Oo27hJiSygHWR/NIG/qwMYcTcpsinHaYAma0L8EdX8n4S8psII1lhBaOAwl1szVyCLe/ujlg==}
@@ -6474,14 +6474,14 @@ snapshots:
 
   '@oxc-project/types@0.163.0': {}
 
-  '@paper-design/shaders-react@0.0.82(@types/react@19.3.4)(react@19.3.1)':
+  '@paper-design/shaders-react@0.0.84(@types/react@19.3.4)(react@19.3.1)':
     dependencies:
-      '@paper-design/shaders': 0.0.82
+      '@paper-design/shaders': 0.0.84
       react: 19.3.1
     optionalDependencies:
       '@types/react': 19.3.4
 
-  '@paper-design/shaders@0.0.82': {}
+  '@paper-design/shaders@0.0.84': {}
 
   '@payloadcms/db-postgres@3.97.0(payload@3.97.0(graphql@16.14.2)(typescript@7.0.2))':
     dependencies:
