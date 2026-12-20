@@ -26,6 +26,9 @@ export async function getFeaturedServices(count: number = 6): Promise<Service[]>
  * Une prestation trouvée mais incomplète reste une erreur.
  */
 export async function getServiceBySlug(slug: string): Promise<Service | null> {
+	// PostgreSQL refuse le caractère nul dans un texte : la requête planterait (500). Aucun slug n'en contient.
+	if (slug.includes('\0')) return null
+
 	const payload = await getPayload({
 		config: configPromise,
 	})
