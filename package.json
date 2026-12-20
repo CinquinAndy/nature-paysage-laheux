@@ -88,7 +88,8 @@
 	},
 	"pnpm": {
 		"overrides": {
-			"monaco-editor>dompurify": "^3.5.0"
+			"monaco-editor>dompurify": "^3.5.0",
+			"@lexical/headless>happy-dom": "^21.0.4"
 		},
 		"onlyBuiltDependencies": [
 			"sharp",
