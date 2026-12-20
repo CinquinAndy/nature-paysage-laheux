@@ -8,7 +8,7 @@ const AltTextGenerator: React.FC = () => {
 	const [isGenerating, setIsGenerating] = useState(false)
 	const [error, setError] = useState<string | null>(null)
 	const [success, setSuccess] = useState<string | null>(null)
-	const [generatedAlt, setGeneratedAlt] = useState<string | null>(null)
+	const [, setGeneratedAlt] = useState<string | null>(null)
 	const { id } = useDocumentInfo()
 	const pollingIntervalRef = useRef<NodeJS.Timeout | null>(null)
 

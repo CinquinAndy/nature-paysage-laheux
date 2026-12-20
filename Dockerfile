@@ -51,4 +51,8 @@ COPY --from=build --chown=node:node /app ./
 # Never root: `node` is the unprivileged user of the base image.
 USER node
 EXPOSE 3000
+# Coolify waits for this check before switching to the new container, and keeps the old one if it never passes.
+# The image has neither curl nor wget, hence node. The route answers without Payload or the database.
+HEALTHCHECK --interval=10s --timeout=5s --start-period=30s --retries=3 \
+	CMD ["node", "-e", "fetch('http://127.0.0.1:' + (process.env.PORT || 3000) + '/api/health/live').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
 CMD ["node_modules/.bin/next", "start"]

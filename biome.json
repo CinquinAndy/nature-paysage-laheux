@@ -8,7 +8,7 @@
 	},
 	"files": {
 		"ignoreUnknown": true,
-		"includes": ["src/**/*", "*.ts", "*.tsx", "*.js", "*.jsx", "*.mjs", "*.json", "*.jsonc"],
+		"includes": ["src/**/*", "ci/**/*", "*.ts", "*.tsx", "*.js", "*.jsx", "*.mjs", "*.json", "*.jsonc"],
 		"maxSize": 10485760
 	},
 	"formatter": {
@@ -29,7 +29,13 @@
 			"correctness": {
 				"useExhaustiveDependencies": "off",
 				"noUnusedVariables": "error",
-				"useUniqueElementIds": "off"
+				"useUniqueElementIds": "off",
+				"noComponentHookFactories": "warn"
+			},
+			"a11y": {
+				"noSvgWithoutTitle": "warn",
+				"noStaticElementInteractions": "warn",
+				"noNoninteractiveTabindex": "warn"
 			},
 			"complexity": {
 				"noImportantStyles": "off"
@@ -46,6 +52,11 @@
 			"security": {
 				"noDangerouslySetInnerHtml": "off"
 			}
+		}
+	},
+	"css": {
+		"parser": {
+			"tailwindDirectives": true
 		}
 	},
 	"javascript": {
