@@ -17,6 +17,8 @@ function readDeploymentId() {
 /** @type {import('next').NextConfig} */
 const nextConfig = {
 	// Your Next.js config here
+	// Pas d'en-tête « X-Powered-By: Next.js, Payload » (withPayload suit ce réglage).
+	poweredByHeader: false,
 	outputFileTracingRoot: import.meta.dirname,
 	deploymentId: readDeploymentId(),
 	webpack: webpackConfig => {
@@ -44,8 +46,24 @@ const nextConfig = {
 						key: 'Referrer-Policy',
 					},
 					{
-						value: '1; mode=block',
-						key: 'X-XSS-Protection',
+						// Le navigateur ne revient plus en http:// sur ce nom de domaine pendant un an.
+						// Sans includeSubDomains : le joker DNS *.nature-paysage-laheux.fr resterait sinon lié à ce choix.
+						value: 'max-age=31536000',
+						key: 'Strict-Transport-Security',
+					},
+					{
+						// Le site (admin compris) ne s'affiche dans un cadre que depuis lui-même.
+						value: 'SAMEORIGIN',
+						key: 'X-Frame-Options',
+					},
+					{
+						value: "frame-ancestors 'self'",
+						key: 'Content-Security-Policy',
+					},
+					{
+						// Fonctions du navigateur que le site n'utilise pas.
+						value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()',
+						key: 'Permissions-Policy',
 					},
 				],
 			},
@@ -54,11 +72,10 @@ const nextConfig = {
 	trailingSlash: false,
 	images: {
 		remotePatterns: [
-			{ protocol: 'http', hostname: 'localhost' },
+			// localhost : médias servis par `pnpm dev` seulement, jamais par le serveur de production.
+			...(process.env.NODE_ENV === 'production' ? [] : [{ protocol: 'http', hostname: 'localhost' }]),
 			{ protocol: 'https', hostname: '*.nature-paysage-laheux.fr' },
 			{ protocol: 'https', hostname: 'nature-paysage-laheux.fr' },
-			{ protocol: 'https', hostname: '*.andy-cinquin.fr' },
-			{ protocol: 'https', hostname: 'cdnjs.cloudflare.com' },
 			{ protocol: 'https', hostname: '*.unsplash.com' },
 			{ protocol: 'https', hostname: 'unsplash.com' },
 		],

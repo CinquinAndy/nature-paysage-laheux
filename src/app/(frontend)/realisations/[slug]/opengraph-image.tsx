@@ -1,3 +1,4 @@
+import { notFound } from 'next/navigation'
 import { ImageResponse } from 'next/og'
 import { loadFont, OG_IMAGE_ALT, OG_IMAGE_CONTENT_TYPE, OG_IMAGE_SIZE, OGImageTemplate } from '@/lib/og-image'
 import { getRealisationBySlug, getRealisations } from '@/lib/payload'
@@ -16,6 +17,7 @@ export async function generateStaticParams() {
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
 	const { slug } = await params
 	const realisation = await getRealisationBySlug(slug)
+	if (!realisation) notFound()
 	const font = await loadFont()
 
 	// Extract title (validated in getRealisationBySlug, include location if available)

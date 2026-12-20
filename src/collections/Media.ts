@@ -81,5 +81,8 @@ export const Media: CollectionConfig = {
 			required: false,
 		},
 	],
-	upload: true,
+	upload: {
+		// Images seulement : un fichier HTML ou SVG déposé ici serait servi sous le nom de domaine du site.
+		mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'image/gif'],
+	},
 }
