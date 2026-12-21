@@ -13,8 +13,8 @@ importers:
   .:
     dependencies:
       '@ai-sdk/google':
-        specifier: 4.0.143
-        version: 4.0.143(zod@4.6.7)
+        specifier: 4.0.145
+        version: 4.0.145(zod@4.6.7)
       '@paper-design/shaders-react':
         specifier: 0.0.84
         version: 0.0.84(@types/react@19.3.4)(react@19.3.1)
@@ -205,14 +205,8 @@ packages:
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
 
-  '@ai-sdk/google@4.0.143':
-    resolution: {integrity: sha512-0iay066lDC8aCzv+q+10RzuUqLnyD/SY5fRgyEcgoNSwIiFHkVGpsqXq31IFLMC+PJNadx50JTRaUq5jVhtTfw==}
-    engines: {node: '>=22'}
-    peerDependencies:
-      zod: ^3.25.76 || ^4.1.8
-
-  '@ai-sdk/provider-utils@5.0.94':
-    resolution: {integrity: sha512-ssahqh7KLM2iph6modE1FEYnkL2gV9L4vk9Gp9CEU3RwQCxWpvVjM5EnPRkcTNMwT4I2xjQvVnEF0UJpRMRXIQ==}
+  '@ai-sdk/google@4.0.145':
+    resolution: {integrity: sha512-giX2xGusR8kkSM9Qx3GRQfR6gO6bEwiJo6eEx4++8/g9VtkqsrOnv2nHOOq1oRjcYvA2YX7s7SLGPxnfb0XbbQ==}
     engines: {node: '>=22'}
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
@@ -222,10 +216,6 @@ packages:
     engines: {node: '>=22'}
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
-
-  '@ai-sdk/provider@4.0.42':
-    resolution: {integrity: sha512-hfYfaDo18341zYMhsVHZdM6B0RpLxts4Cc45855/PI+LGRVIbebPvpqpsbGtHpMOsL3hMHw8EKDG+wXPinl0vw==}
-    engines: {node: '>=22'}
 
   '@ai-sdk/provider@4.0.43':
     resolution: {integrity: sha512-DjOYOdZ3dzi5aexmgNpea2TXVOCFqgnfpMmOovSzo8QOXwVLHI4PiG6Xm6YPL283bcPzJ/lfv1QTtdD0HnzTmg==}
@@ -5141,18 +5131,10 @@ snapshots:
       '@vercel/oidc': 6.0.3
       zod: 4.6.7
 
-  '@ai-sdk/google@4.0.143(zod@4.6.7)':
+  '@ai-sdk/google@4.0.145(zod@4.6.7)':
     dependencies:
-      '@ai-sdk/provider': 4.0.42
-      '@ai-sdk/provider-utils': 5.0.94(zod@4.6.7)
-      zod: 4.6.7
-
-  '@ai-sdk/provider-utils@5.0.94(zod@4.6.7)':
-    dependencies:
-      '@ai-sdk/provider': 4.0.42
-      '@standard-schema/spec': 1.1.0
-      '@workflow/serde': 4.1.0
-      eventsource-parser: 3.1.1
+      '@ai-sdk/provider': 4.0.43
+      '@ai-sdk/provider-utils': 5.0.96(zod@4.6.7)
       zod: 4.6.7
 
   '@ai-sdk/provider-utils@5.0.96(zod@4.6.7)':
@@ -5162,10 +5144,6 @@ snapshots:
       '@workflow/serde': 4.1.0
       eventsource-parser: 3.1.1
       zod: 4.6.7
-
-  '@ai-sdk/provider@4.0.42':
-    dependencies:
-      json-schema: 0.4.0
 
   '@ai-sdk/provider@4.0.43':
     dependencies:
