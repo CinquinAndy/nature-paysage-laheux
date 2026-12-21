@@ -1,7 +1,7 @@
 # The image of the site: one Next.js server (Payload inside), built by Coolify.
 #
-# - Node 24 LTS, patched (24.22.1 fixes CVE-2026-111497, the Brotli decoder). The base image is
-#   pinned by version AND digest: Renovate proposes the next one.
+# - Node 26 LTS. The base image is pinned by version AND digest: Renovate proposes the next one.
+#   Node 25 and later no longer ship corepack, so pnpm is installed with npm (same pinned version).
 # - The build WRITES to the database named by DATABASE_URI (`pnpm run build` migrates, then
 #   `next build` reads). Coolify hands the variables to `docker build` as build arguments and
 #   adds the database to the build's hosts, which is why this is a Dockerfile and not Railpack
@@ -13,7 +13,7 @@
 # 1. Build, on the Node version that runs the server.
 FROM node:26.15.0-bookworm-slim@sha256:4a5807762790d6e489c993634938788d597859e636be4c5219f4f3690119ba2f AS build
 WORKDIR /app
-RUN corepack enable && corepack prepare pnpm@10.34.5 --activate
+RUN npm install -g pnpm@10.34.5
 COPY package.json pnpm-lock.yaml ./
 RUN pnpm install --frozen-lockfile
 COPY . .
