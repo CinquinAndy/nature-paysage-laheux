@@ -2359,15 +2359,6 @@
 				}
 			},
 			"foreignKeys": {
-				"homepage_activities_section_amenagement_cards_image_id_media_id_fk": {
-					"name": "homepage_activities_section_amenagement_cards_image_id_media_id_fk",
-					"tableFrom": "homepage_activities_section_amenagement_cards",
-					"tableTo": "media",
-					"columnsFrom": ["image_id"],
-					"columnsTo": ["id"],
-					"onDelete": "set null",
-					"onUpdate": "no action"
-				},
 				"homepage_activities_section_amenagement_cards_parent_id_fk": {
 					"name": "homepage_activities_section_amenagement_cards_parent_id_fk",
 					"tableFrom": "homepage_activities_section_amenagement_cards",
@@ -2375,6 +2366,15 @@
 					"columnsFrom": ["_parent_id"],
 					"columnsTo": ["id"],
 					"onDelete": "cascade",
+					"onUpdate": "no action"
+				},
+				"homepage_activities_section_amenagement_cards_image_9ec4c8d7_fk": {
+					"name": "homepage_activities_section_amenagement_cards_image_9ec4c8d7_fk",
+					"tableFrom": "homepage_activities_section_amenagement_cards",
+					"tableTo": "media",
+					"columnsFrom": ["image_id"],
+					"columnsTo": ["id"],
+					"onDelete": "set null",
 					"onUpdate": "no action"
 				}
 			},
@@ -3589,8 +3589,17 @@
 					"onDelete": "set null",
 					"onUpdate": "no action"
 				},
-				"homepage_activities_section_entretien_before_image_id_media_id_fk": {
-					"name": "homepage_activities_section_entretien_before_image_id_media_id_fk",
+				"homepage_philosophy_primary_image_id_media_id_fk": {
+					"name": "homepage_philosophy_primary_image_id_media_id_fk",
+					"tableFrom": "homepage",
+					"tableTo": "media",
+					"columnsFrom": ["philosophy_primary_image_id"],
+					"columnsTo": ["id"],
+					"onDelete": "set null",
+					"onUpdate": "no action"
+				},
+				"homepage_activities_section_entretien_before_image__f5cd6c61_fk": {
+					"name": "homepage_activities_section_entretien_before_image__f5cd6c61_fk",
 					"tableFrom": "homepage",
 					"tableTo": "media",
 					"columnsFrom": ["activities_section_entretien_before_image_id"],
@@ -3598,20 +3607,11 @@
 					"onDelete": "set null",
 					"onUpdate": "no action"
 				},
-				"homepage_activities_section_entretien_after_image_id_media_id_fk": {
-					"name": "homepage_activities_section_entretien_after_image_id_media_id_fk",
+				"homepage_activities_section_entretien_after_image_i_15a853b0_fk": {
+					"name": "homepage_activities_section_entretien_after_image_i_15a853b0_fk",
 					"tableFrom": "homepage",
 					"tableTo": "media",
 					"columnsFrom": ["activities_section_entretien_after_image_id"],
-					"columnsTo": ["id"],
-					"onDelete": "set null",
-					"onUpdate": "no action"
-				},
-				"homepage_philosophy_primary_image_id_media_id_fk": {
-					"name": "homepage_philosophy_primary_image_id_media_id_fk",
-					"tableFrom": "homepage",
-					"tableTo": "media",
-					"columnsFrom": ["philosophy_primary_image_id"],
 					"columnsTo": ["id"],
 					"onDelete": "set null",
 					"onUpdate": "no action"
@@ -3659,8 +3659,8 @@
 				}
 			},
 			"indexes": {
-				"prestations_page_tax_credit_eligibility_eligible_items_order_idx": {
-					"name": "prestations_page_tax_credit_eligibility_eligible_items_order_idx",
+				"prestations_page_tax_credit_eligibility_eligible_i_e87f92d7_idx": {
+					"name": "prestations_page_tax_credit_eligibility_eligible_i_e87f92d7_idx",
 					"columns": [
 						{
 							"expression": "_order",
@@ -3674,8 +3674,8 @@
 					"method": "btree",
 					"with": {}
 				},
-				"prestations_page_tax_credit_eligibility_eligible_items_parent_id_idx": {
-					"name": "prestations_page_tax_credit_eligibility_eligible_items_parent_id_idx",
+				"prestations_page_tax_credit_eligibility_eligible_i_5f7d954b_idx": {
+					"name": "prestations_page_tax_credit_eligibility_eligible_i_5f7d954b_idx",
 					"columns": [
 						{
 							"expression": "_parent_id",
@@ -3691,8 +3691,8 @@
 				}
 			},
 			"foreignKeys": {
-				"prestations_page_tax_credit_eligibility_eligible_items_parent_id_fk": {
-					"name": "prestations_page_tax_credit_eligibility_eligible_items_parent_id_fk",
+				"prestations_page_tax_credit_eligibility_eligible_it_a67210ff_fk": {
+					"name": "prestations_page_tax_credit_eligibility_eligible_it_a67210ff_fk",
 					"tableFrom": "prestations_page_tax_credit_eligibility_eligible_items",
 					"tableTo": "prestations_page",
 					"columnsFrom": ["_parent_id"],
@@ -3743,8 +3743,8 @@
 				}
 			},
 			"indexes": {
-				"prestations_page_tax_credit_eligibility_non_eligible_items_order_idx": {
-					"name": "prestations_page_tax_credit_eligibility_non_eligible_items_order_idx",
+				"prestations_page_tax_credit_eligibility_non_eligib_855a1b93_idx": {
+					"name": "prestations_page_tax_credit_eligibility_non_eligib_855a1b93_idx",
 					"columns": [
 						{
 							"expression": "_order",
@@ -3758,8 +3758,8 @@
 					"method": "btree",
 					"with": {}
 				},
-				"prestations_page_tax_credit_eligibility_non_eligible_items_parent_id_idx": {
-					"name": "prestations_page_tax_credit_eligibility_non_eligible_items_parent_id_idx",
+				"prestations_page_tax_credit_eligibility_non_eligib_766a5837_idx": {
+					"name": "prestations_page_tax_credit_eligibility_non_eligib_766a5837_idx",
 					"columns": [
 						{
 							"expression": "_parent_id",
@@ -3775,8 +3775,8 @@
 				}
 			},
 			"foreignKeys": {
-				"prestations_page_tax_credit_eligibility_non_eligible_items_parent_id_fk": {
-					"name": "prestations_page_tax_credit_eligibility_non_eligible_items_parent_id_fk",
+				"prestations_page_tax_credit_eligibility_non_eligibl_f7762813_fk": {
+					"name": "prestations_page_tax_credit_eligibility_non_eligibl_f7762813_fk",
 					"tableFrom": "prestations_page_tax_credit_eligibility_non_eligible_items",
 					"tableTo": "prestations_page",
 					"columnsFrom": ["_parent_id"],
@@ -4053,8 +4053,8 @@
 					"onDelete": "set null",
 					"onUpdate": "no action"
 				},
-				"prestations_page_tax_credit_eligibility_eligible_image_id_media_id_fk": {
-					"name": "prestations_page_tax_credit_eligibility_eligible_image_id_media_id_fk",
+				"prestations_page_tax_credit_eligibility_eligible_im_8726e782_fk": {
+					"name": "prestations_page_tax_credit_eligibility_eligible_im_8726e782_fk",
 					"tableFrom": "prestations_page",
 					"tableTo": "media",
 					"columnsFrom": ["tax_credit_eligibility_eligible_image_id"],
@@ -4062,8 +4062,8 @@
 					"onDelete": "set null",
 					"onUpdate": "no action"
 				},
-				"prestations_page_tax_credit_eligibility_non_eligible_image_id_media_id_fk": {
-					"name": "prestations_page_tax_credit_eligibility_non_eligible_image_id_media_id_fk",
+				"prestations_page_tax_credit_eligibility_non_eligibl_ceb48e96_fk": {
+					"name": "prestations_page_tax_credit_eligibility_non_eligibl_ceb48e96_fk",
 					"tableFrom": "prestations_page",
 					"tableTo": "media",
 					"columnsFrom": ["tax_credit_eligibility_non_eligible_image_id"],
@@ -5067,6 +5067,6 @@
 		"tables": {},
 		"columns": {}
 	},
-	"id": "da12d60f-f03e-4f71-9268-6b7f318c1227",
+	"id": "1b5a972e-a088-4039-ab41-5f5573ad9f54",
 	"prevId": "00000000-0000-0000-0000-000000000000"
 }
