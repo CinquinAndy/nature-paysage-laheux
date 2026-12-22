@@ -121,4 +121,21 @@ export async function expectNoBrokenImage(page: Page) {
 		.toEqual([])
 }
 
+/**
+ * Styles calculés que seule la feuille du site donne. Une feuille vide ou incomplète laisse les textes, les titres et
+ * les statuts 200.
+ */
+export async function expectSiteStyles(page: Page) {
+	const styles = await page.evaluate(() => {
+		const { fontFamily, backgroundColor } = getComputedStyle(document.body)
+		const columns = document.querySelector('footer > div > div')
+		return { fontFamily, backgroundColor, footer: columns && getComputedStyle(columns).display }
+	})
+	expect(styles, 'styles venus de la feuille du site').toEqual({
+		fontFamily: expect.stringMatching(/baskerville/i),
+		backgroundColor: expect.not.stringContaining('rgba(0, 0, 0, 0)'),
+		footer: 'grid',
+	})
+}
+
 export { expect }
