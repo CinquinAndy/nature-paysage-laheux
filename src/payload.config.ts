@@ -39,6 +39,8 @@ export default buildConfig({
 	collections: [Users, Media, Services, Realisations, FAQ],
 	globals: [Homepage, PrestationsPage, RealisationsPage, FaqPage, ContactPage, MentionsLegalesPage, SiteSettings],
 	editor: lexicalEditor(),
+	// Le site et l'admin passent par l'API locale et REST : l'API GraphQL n'est pas exposée (404).
+	graphQL: { disable: true },
 	secret: process.env.PAYLOAD_SECRET || '',
 	typescript: {
 		outputFile: path.resolve(dirname, 'payload-types.ts'),

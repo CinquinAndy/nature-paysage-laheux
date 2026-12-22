@@ -1,7 +1,8 @@
 # The image of the site: one Next.js server (Payload inside), built by Coolify.
 #
 # - Node 26 LTS. The base image is pinned by version AND digest: Renovate proposes the next one.
-#   Node 25 and later no longer ship corepack, so pnpm is installed with npm (same pinned version).
+#   Node 25 and later no longer ship corepack, so pnpm is installed with npm, in the version named by
+#   the packageManager field of package.json (the CI reads the same field).
 # - The build WRITES to the database named by DATABASE_URI (`pnpm run build` migrates, then
 #   `next build` reads). Coolify hands the variables to `docker build` as build arguments and
 #   adds the database to the build's hosts, which is why this is a Dockerfile and not Railpack
@@ -13,8 +14,9 @@
 # 1. Build, on the Node version that runs the server.
 FROM node:26.15.1-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214 AS build
 WORKDIR /app
-RUN npm install -g pnpm@10.34.5
-COPY package.json pnpm-lock.yaml ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+# packageManager may end with "+sha512...": npm only wants name@version.
+RUN npm install -g "$(node -p 'require("./package.json").packageManager.split("+")[0]')"
 RUN pnpm install --frozen-lockfile
 COPY . .
 ARG DATABASE_URI

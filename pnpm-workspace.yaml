@@ -1,0 +1,15 @@
+# Réglages de pnpm. Ils étaient dans le champ « pnpm » de package.json, que pnpm 12 ne lit plus.
+# La version de pnpm est celle du champ packageManager de package.json, pour la CI comme pour le Dockerfile.
+
+overrides:
+  monaco-editor>dompurify: ^3.5.0
+  '@esbuild-kit/core-utils>esbuild': ^0.25.0
+  '@lexical/headless>happy-dom': ^21.0.4
+  '@tailwindcss/typography>postcss-selector-parser': ^6.1.5
+
+# Paquets autorisés à lancer leur script d'installation.
+allowBuilds:
+  '@tsparticles/engine': true
+  esbuild: true
+  sharp: true
+  unrs-resolver: true

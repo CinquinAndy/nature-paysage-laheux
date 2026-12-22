@@ -17,9 +17,6 @@
 		"automergeType": "pr",
 		"automergeStrategy": "squash"
 	},
-	"constraints": {
-		"pnpm": "10.34.10"
-	},
 	"packageRules": [
 		{
 			"description": "Délai d'adoption de 3 jours pour toute mise à jour. Posé ici et non à la racine : avec minimumReleaseAgePackageManagerSync, un délai à la racine serait aussi passé à pnpm pour chaque mise à jour, et pnpm refuserait alors le lockfile entier dès qu'un paquet déjà verrouillé a moins de 3 jours (après un correctif de sécurité, par exemple). Le rafraîchissement du lockfile porte son propre délai, que pnpm applique aux dépendances indirectes.",
