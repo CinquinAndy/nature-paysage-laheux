@@ -32,6 +32,8 @@ jobs:
         run: pnpm exec biome lint
       - name: Typage
         run: pnpm exec tsc --noEmit
+      - name: Dérive du schéma (configuration Payload contre migrations)
+        run: ci/derive-schema.sh
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version: 1.5.0
@@ -76,6 +78,13 @@ jobs:
       S3_SECRET_ACCESS_KEY: fumee
       S3_REGION: auto
       NEXT_TELEMETRY_DISABLED: 1
+      # Clés de test publiques de Cloudflare : le widget passe toujours, et la vérification accepte son jeton.
+      # https://developers.cloudflare.com/turnstile/troubleshooting/testing/
+      NEXT_PUBLIC_TURNSTILE_SITE_KEY: 1x00000000000000000000AA
+      TURNSTILE_SECRET_KEY: 1x0000000000000000000000000000000AA
+      # Faux Resend, ouvert par le test du formulaire de contact : aucun e-mail ne part.
+      RESEND_TOKEN: re_factice
+      RESEND_BASE_URL: http://127.0.0.1:3025
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -106,7 +115,7 @@ jobs:
         run: |
           docker build --network host \
             --build-arg DATABASE_URI --build-arg PAYLOAD_SECRET --build-arg REVALIDATE_SECRET \
-            --build-arg NEXT_PUBLIC_SERVER_URL \
+            --build-arg NEXT_PUBLIC_SERVER_URL --build-arg NEXT_PUBLIC_TURNSTILE_SITE_KEY \
             --build-arg S3_BUCKET --build-arg S3_ENDPOINT --build-arg S3_ACCESS_KEY_ID \
             --build-arg S3_SECRET_ACCESS_KEY --build-arg S3_REGION \
             --build-arg SOURCE_COMMIT="$GITHUB_SHA" \
@@ -117,6 +126,7 @@ jobs:
           docker run -d --name fumee --network host \
             -e DATABASE_URI -e PAYLOAD_SECRET -e REVALIDATE_SECRET -e NEXT_PUBLIC_SERVER_URL \
             -e S3_BUCKET -e S3_ENDPOINT -e S3_ACCESS_KEY_ID -e S3_SECRET_ACCESS_KEY -e S3_REGION \
+            -e TURNSTILE_SECRET_KEY -e RESEND_TOKEN -e RESEND_BASE_URL \
             fumee:ci
           # C'est ce que Coolify attend avant de basculer sur un nouveau conteneur.
           for i in $(seq 1 60); do
@@ -130,6 +140,23 @@ jobs:
           docker inspect --format '{{json .State.Health.Log}}' fumee
           exit 1
 
+      # Dans ce job, et pas dans un job à part : seuls « tests » et « fumee » sont exigés avant une fusion.
+      - name: Installation de Chromium
+        run: pnpm exec playwright install --with-deps --only-shell chromium
+
+      - name: Toutes les pages et les parcours au navigateur, bureau et mobile
+        run: pnpm exec playwright test -c ci/navigateur
+
+      - name: Traces des tests en échec
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: traces-navigateur
+          path: test-results
+          if-no-files-found: ignore
+          retention-days: 3
+
+      # Après le navigateur : ce test renomme une prestation.
       - name: Test de fumée
         run: node ci/smoke-check.mjs http://127.0.0.1:3000
 

@@ -7,7 +7,8 @@
  *    Payload : un champ ajouté demain est rempli sans toucher à ce fichier.
  * 3. Crée un compte admin de test (mot de passe fourni par la CI, tiré au hasard à chaque exécution).
  *
- * Les médias sont écrits directement en base, sans fichier : le stockage S3 n'existe pas en CI.
+ * Les médias sont de vraies images JPEG, envoyées par Payload dans le faux stockage S3 de la CI : le test au
+ * navigateur (ci/navigateur) vérifie qu'elles s'affichent.
  *
  * Garde-fous : ne tourne que si SMOKE_SEED=1, sur une base locale (localhost, 127.0.0.1, ::1 ou « postgres »),
  * et s'arrête si la base contient déjà un compte ou du contenu. Ce dossier n'est pas copié dans l'image Docker.
@@ -15,6 +16,7 @@
 import '../src/scripts/load-env'
 import config from '@payload-config'
 import { type Field, getPayload } from 'payload'
+import sharp from 'sharp'
 
 function fail(message: string): never {
 	console.error(`[smoke-seed] ${message}`)
@@ -56,22 +58,21 @@ const [users, services, medias] = await Promise.all([
 ])
 if (users.totalDocs + services.totalDocs + medias.totalDocs > 0) fail('Refus : la base contient déjà des données.')
 
-// --- Médias : trois lignes en base, sans fichier --------------------------------------------------------------
+// --- Médias : trois vraies images, envoyées dans le faux S3 ---------------------------------------------------
 const mediaIds: number[] = []
-for (let i = 1; i <= 3; i++) {
-	const media = await payload.db.create({
+for (const [index, background] of ['#2f6b3a', '#8a6d3b', '#3b6d8a'].entries()) {
+	const name = `image-de-test-${index + 1}.jpg`
+	const data = await sharp({ create: { width: 1200, height: 800, channels: 3, background } })
+		.jpeg()
+		.toBuffer()
+	const media = await payload.create({
 		collection: 'media',
-		data: {
-			alt: `Image de test ${i}`,
-			filename: `image-de-test-${i}.jpg`,
-			mimeType: 'image/jpeg',
-			filesize: 1024,
-			width: 1200,
-			height: 800,
-			url: `/api/media/file/image-de-test-${i}.jpg`,
-		},
+		// `alt` rempli : sans lui, le hook de la collection demanderait un texte à ForVoyez.
+		data: { alt: `Image de test ${index + 1}` },
+		file: { data, name, mimetype: 'image/jpeg', size: data.length },
 	})
-	mediaIds.push(media.id as number)
+	if (media.filename !== name) fail(`Le média ${name} a été enregistré sous « ${media.filename} ».`)
+	mediaIds.push(media.id)
 }
 
 // --- Valeur de test pour chaque champ de la configuration -----------------------------------------------------

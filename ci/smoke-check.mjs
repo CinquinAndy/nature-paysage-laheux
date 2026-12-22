@@ -11,6 +11,7 @@
  * - les routes de santé, le sitemap et robots.txt ;
  * - l'admin : page de connexion, connexion par l'API, session, écran d'édition d'une prestation ;
  * - les médias : envoi d'une image (sharp, stockage S3), relecture du fichier, suppression ;
+ * - les routes réservées (texte alternatif, SEO, nettoyage, revalidation) refusent un appel sans session ;
  * - la chaîne complète d'une modification : titre changé par l'API de l'admin, revalidation par le hook,
  *   nouvelle page rendue par le serveur (les pages du début sortent du build, celle-ci non).
  */
@@ -209,6 +210,29 @@ if (token) {
 		}
 	} catch (error) {
 		check('médias', false, String(error))
+	}
+}
+
+// --- Routes réservées : refus sans session, ou avec un mauvais secret ----------------------------------------
+for (const [method, path, status, body] of [
+	['GET', '/api/forvoyez/check-status?mediaId=1', 401],
+	['POST', '/api/forvoyez/generate-alt', 401, { mediaId: 1 }],
+	['POST', '/api/forvoyez/generate-all', 401, {}],
+	['POST', '/api/gemini/generate-seo', 401, { globalSlug: 'homepage' }],
+	['POST', '/api/clean-media', 403, {}],
+	['POST', '/api/revalidate', 401, { secret: 'mauvais-secret', collection: 'services' }],
+	['POST', '/api/revalidate', 401, { collection: 'services' }],
+]) {
+	try {
+		const { response } = await get(path, {
+			method,
+			headers: { 'Content-Type': 'application/json' },
+			body: body && JSON.stringify(body),
+		})
+		const label = body && 'secret' in body ? `${path} (mauvais secret)` : path
+		check(`${method} ${label} est refusé en ${status}`, response.status === status, `reçu ${response.status}`)
+	} catch (error) {
+		check(`${method} ${path} est refusé`, false, String(error))
 	}
 }
 
