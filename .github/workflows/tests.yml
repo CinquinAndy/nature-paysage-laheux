@@ -163,7 +163,8 @@ jobs:
       - name: Aucune erreur dans le journal du serveur
         run: |
           docker logs fumee > serveur.log 2>&1
-          if grep -nE '⨯|ERROR|Unhandled|unhandledRejection' serveur.log; then
+          # « Request aborted » : le navigateur a quitté la page pendant qu'une image se chargeait, Payload a arrêté la lecture S3.
+          if grep -nE '⨯|ERROR|Unhandled|unhandledRejection' serveur.log | grep -v 'Request aborted'; then
             echo "::error::Le serveur a journalisé des erreurs pendant le test de fumée."
             exit 1
           fi
