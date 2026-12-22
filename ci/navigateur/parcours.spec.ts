@@ -66,6 +66,8 @@ test.describe('contact @bureau', () => {
 
 test("l'administration : connexion puis ouverture d'une prestation @bureau", async ({ page }) => {
 	await page.goto('/admin/login')
+	// L'administration a sa propre feuille de style, celle de Payload.
+	await expect(page.locator('.template-minimal')).toHaveCSS('display', 'flex')
 	await page.locator('input[name="email"]').fill(process.env.SMOKE_ADMIN_EMAIL || 'fumee@example.com')
 	await page.locator('input[name="password"]').fill(process.env.SMOKE_ADMIN_PASSWORD || '')
 	await page.locator('button[type="submit"]').click()

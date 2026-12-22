@@ -1,7 +1,7 @@
 /**
  * Ouvre toutes les pages publiques (liste lue dans le sitemap du serveur testé), en bureau et en mobile.
  */
-import { expect, expectNoBrokenImage, expectOpaque, scrollToBottom, test } from './base'
+import { expect, expectNoBrokenImage, expectOpaque, expectSiteStyles, scrollToBottom, test } from './base'
 
 const server = (process.env.NEXT_PUBLIC_SERVER_URL || 'http://127.0.0.1:3000').replace(/\/$/, '')
 
@@ -55,6 +55,7 @@ for (const path of paths) {
 		await expect(page).toHaveTitle(/\S/)
 		await expect(page.locator('h1')).toHaveCount(1)
 		await expectOpaque(page.locator('h1'), 'titre h1')
+		await expectSiteStyles(page)
 
 		await scrollToBottom(page)
 		for (const text of seededTexts(path)) {
