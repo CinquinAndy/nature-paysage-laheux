@@ -108,6 +108,13 @@ try {
 		`reçu ${health.response.status} ${health.body.slice(0, 200)}`
 	)
 
+	const graphql = await json('/api/graphql', {
+		method: 'POST',
+		headers: { 'Content-Type': 'application/json' },
+		body: JSON.stringify({ query: '{ __typename }' }),
+	})
+	check('/api/graphql est désactivée (404)', graphql.response.status === 404, `reçu ${graphql.response.status}`)
+
 	const sitemap = await get('/sitemap.xml')
 	check('/sitemap.xml répond 200', sitemap.response.status === 200, `reçu ${sitemap.response.status}`)
 	check('/sitemap.xml liste la prestation semée', sitemap.body.includes('/prestations/prestation-de-test-1'))
