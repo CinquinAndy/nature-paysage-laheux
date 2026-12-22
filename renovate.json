@@ -47,6 +47,12 @@
 			"matchUpdateTypes": ["major"],
 			"automerge": false,
 			"addLabels": ["major"]
+		},
+		{
+			"description": "Postgres de la CI : même version majeure que la base de production (17, vérifiée chez Coolify). Une CI sur une version plus récente ne prouverait rien pour la production. À relever le jour où la base de production est migrée.",
+			"matchPackageNames": ["postgres"],
+			"matchDatasources": ["docker"],
+			"allowedVersions": "<18"
 		}
 	]
 }
