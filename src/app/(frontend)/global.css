@@ -382,6 +382,14 @@ html {
 	width: 100vw;
 }
 
+/* Au doigt (téléphone) : 100vw compte la barre de défilement et élargit la page et le menu de 8 px */
+@media (pointer: coarse) {
+	body,
+	html {
+		width: 100%;
+	}
+}
+
 html {
 	overflow-x: hidden;
 	scroll-behavior: smooth;

@@ -9,12 +9,6 @@ const server = (process.env.NEXT_PUBLIC_SERVER_URL || 'http://127.0.0.1:3000').r
 const sitemap = await fetch(`${server}/sitemap.xml`).then(response => response.text())
 const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]).pathname)
 
-/**
- * Débordement horizontal déjà présent en mobile sur la plupart des pages, en production aussi (8 px, relevé le
- * 22/12/2026). Le test refuse qu'il grandisse ; à ramener à 0 une fois le site corrigé.
- */
-const KNOWN_OVERFLOW = 8
-
 /** Textes semés par ci/smoke-seed.ts, pris dans des blocs animés. */
 function seededTexts(path: string): string[] {
 	if (path.startsWith('/prestations/')) return ['Texte de test (fullDescription)']
@@ -72,9 +66,10 @@ for (const path of paths) {
 		}
 
 		if (isMobile) {
+			// La fenêtre s'élargit quand le contenu déborde : on compare à la largeur demandée, pas à innerWidth.
 			const width = page.viewportSize()?.width ?? 0
-			const overflow = await page.evaluate(() => document.documentElement.scrollWidth)
-			expect(overflow, 'débordement horizontal').toBeLessThanOrEqual(width + KNOWN_OVERFLOW)
+			const overflow = await page.evaluate(() => Math.max(document.documentElement.scrollWidth, window.innerWidth))
+			expect(overflow, 'débordement horizontal').toBeLessThanOrEqual(width)
 		} else {
 			// metadataBase est écrit en dur sur le vrai domaine : on vise le serveur testé, jamais la production.
 			const og = new URL((await page.locator('meta[property="og:image"]').first().getAttribute('content')) ?? '')
