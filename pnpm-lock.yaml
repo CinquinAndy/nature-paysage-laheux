@@ -353,7 +353,7 @@ importers:
         version: 19.3.0(@types/react@19.3.4)
       '@vitejs/plugin-react':
         specifier: 6.3.1
-        version: 6.3.1(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.77.4)(tsx@4.23.16))
+        version: 6.3.1(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.77.4)(tsx@4.23.16))
       esbuild:
         specifier: 0.28.2
         version: 0.28.2
@@ -373,11 +373,11 @@ importers:
         specifier: 7.1.2
         version: 7.1.2
       vite:
-        specifier: 8.4.4
-        version: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.77.4)(tsx@4.23.16)
+        specifier: 8.4.5
+        version: 8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.77.4)(tsx@4.23.16)
       vite-tsconfig-paths:
         specifier: 6.1.1
-        version: 6.1.1(typescript@7.1.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.77.4)(tsx@4.23.16))
+        version: 6.1.1(typescript@7.1.2)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.77.4)(tsx@4.23.16))
 
 packages:
 
@@ -4738,8 +4738,8 @@ packages:
     peerDependencies:
       vite: '*'
 
-  vite@8.4.4:
-    resolution: {integrity: sha512-UTXAyqEBRcwJNo562rfFirbxBDHRJg7RbYGBdSDsBp+UyZQqc3aOX39Mi0ga4gPT8T0/9w8lMTaDC/RTaJO+RQ==}
+  vite@8.4.5:
+    resolution: {integrity: sha512-D1pBGmAqvuYEVw9z3VK+O6fJfBwr5/C8DFo7oTls79y0gf3lLyXI1zGn8T1mQMenZtdcSPtsB6ag0VsX3sLAhA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
     peerDependencies:
@@ -7238,10 +7238,10 @@ snapshots:
       '@vercel/cli-config': 0.6.1
       '@vercel/cli-exec': 2.0.2
 
-  '@vitejs/plugin-react@6.3.1(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.77.4)(tsx@4.23.16))':
+  '@vitejs/plugin-react@6.3.1(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.77.4)(tsx@4.23.16))':
     dependencies:
       '@rolldown/pluginutils': 1.1.1
-      vite: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.77.4)(tsx@4.23.16)
+      vite: 8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.77.4)(tsx@4.23.16)
 
   '@workflow/serde@4.1.0': {}
 
@@ -9225,17 +9225,17 @@ snapshots:
       '@types/unist': 3.0.3
       unist-util-stringify-position: 4.0.0
 
-  vite-tsconfig-paths@6.1.1(typescript@7.1.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.77.4)(tsx@4.23.16)):
+  vite-tsconfig-paths@6.1.1(typescript@7.1.2)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.77.4)(tsx@4.23.16)):
     dependencies:
       debug: 4.4.3
       globrex: 0.1.2
       tsconfck: 3.1.6(typescript@7.1.2)
-      vite: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.77.4)(tsx@4.23.16)
+      vite: 8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.77.4)(tsx@4.23.16)
     transitivePeerDependencies:
       - supports-color
       - typescript
 
-  vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.77.4)(tsx@4.23.16):
+  vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.77.4)(tsx@4.23.16):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
