@@ -12,16 +12,20 @@
 	"minimumReleaseAgePackageManagerSync": true,
 	"lockFileMaintenance": {
 		"enabled": true,
-		"minimumReleaseAge": "3 days",
+		"minimumReleaseAge": "1 day",
+		"minimumReleaseAgeBehaviour": "timestamp-optional",
 		"automerge": true,
 		"automergeType": "pr",
 		"automergeStrategy": "squash"
 	},
+	"toolSettings": {
+		"minimumReleaseAgeExcludeSecurityUpdates": true
+	},
 	"packageRules": [
 		{
-			"description": "Délai d'adoption de 3 jours pour toute mise à jour. Posé ici et non à la racine : avec minimumReleaseAgePackageManagerSync, un délai à la racine serait aussi passé à pnpm pour chaque mise à jour, et pnpm refuserait alors le lockfile entier dès qu'un paquet déjà verrouillé a moins de 3 jours (après un correctif de sécurité, par exemple). Le rafraîchissement du lockfile porte son propre délai, que pnpm applique aux dépendances indirectes.",
+			"description": "Délai d'adoption d'un jour pour toute mise à jour. Posé ici et non à la racine : avec minimumReleaseAgePackageManagerSync, un délai à la racine serait aussi passé à pnpm pour chaque mise à jour. pnpm a déjà le sien, d'un jour aussi, dans pnpm-workspace.yaml : il couvre les dépendances indirectes, et Renovate y inscrit les correctifs de sécurité qui passent sans attendre.",
 			"matchPackageNames": ["*"],
-			"minimumReleaseAge": "3 days"
+			"minimumReleaseAge": "1 day"
 		},
 		{
 			"description": "Paquets en version 1.0 ou plus : correctifs et mineures fusionnés seuls, CI verte.",
@@ -38,6 +42,11 @@
 			"automerge": true,
 			"automergeType": "pr",
 			"automergeStrategy": "squash"
+		},
+		{
+			"description": "Faille sans version corrigée connue : PR immédiate, relue par une personne.",
+			"matchJsonata": ["isVulnerabilityAlert = true and $substring(allowedVersions, 0, 2) = \"> \""],
+			"automerge": false
 		},
 		{
 			"description": "Versions majeures : PR ouverte pour que la CI se prononce, jamais fusionnée seule.",
