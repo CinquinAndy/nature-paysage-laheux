@@ -13,7 +13,7 @@ interface BreadcrumbProps {
 export function Breadcrumb({ items }: BreadcrumbProps) {
 	return (
 		<nav aria-label="Breadcrumb" className="flex">
-			<ol className="flex items-center space-x-2">
+			<ol className="flex items-center space-x-2 max-[359px]:flex-wrap">
 				{items.map((item, index) => (
 					<li key={item.href} className="flex items-center">
 						{index > 0 && <ChevronRight aria-hidden="true" className="size-4 flex-shrink-0 text-gray-400 mx-2" />}
