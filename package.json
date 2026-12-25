@@ -19,7 +19,7 @@
 		"test": "bun test tests"
 	},
 	"dependencies": {
-		"@ai-sdk/google": "4.0.148",
+		"@ai-sdk/google": "4.0.149",
 		"@paper-design/shaders-react": "0.0.84",
 		"@payloadcms/db-postgres": "3.97.0",
 		"@payloadcms/next": "3.97.0",
