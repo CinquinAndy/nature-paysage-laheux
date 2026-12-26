@@ -48,7 +48,7 @@ jobs:
     services:
       postgres:
         # Même version majeure que la base de production.
-        image: postgres:17-alpine
+        image: postgres:18-alpine
         env:
           POSTGRES_USER: fumee
           POSTGRES_PASSWORD: fumee
