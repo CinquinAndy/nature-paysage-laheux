@@ -351,7 +351,7 @@ Les emails de contact sont envoyés via **Resend** avec des templates **React Em
 
 ```tsx
 // src/emails/contact-notification.tsx
-import { Html, Text, Button } from '@react-email/components'
+import { Html, Text, Button } from 'react-email'
 
 export function ContactNotification({ name, email, message }) {
   return (
