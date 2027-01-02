@@ -126,3 +126,24 @@ test('la galerie photos s’ouvre, montre une image et se ferme', async ({ page 
 	await dialog.getByRole('button', { name: 'Fermer' }).first().click()
 	await expect(dialog).toBeHidden()
 })
+
+for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+	test(`les étincelles du curseur avant/après sont dessinées (mouvement : ${reducedMotion})`, async ({ page }) => {
+		await page.emulateMedia({ reducedMotion })
+		await page.goto('/')
+		const canvas = page.locator('[class*="radial-gradient(100px_at_left"] canvas')
+		await canvas.scrollIntoViewIfNeeded()
+		await expectOpaque(canvas, 'étincelles')
+		const drawing = () => canvas.evaluate((element: HTMLCanvasElement) => element.toDataURL())
+		const painted = await canvas.evaluate((element: HTMLCanvasElement) => {
+			const pixels = element.getContext('2d')?.getImageData(0, 0, element.width, element.height).data ?? []
+			return pixels.filter((value, index) => index % 4 === 3 && value > 0).length
+		})
+		expect(painted).toBeGreaterThan(50)
+		const first = await drawing()
+		await page.waitForTimeout(500)
+		// Immobiles si le visiteur demande moins d'animations.
+		if (reducedMotion === 'reduce') expect(await drawing()).toBe(first)
+		else expect(await drawing()).not.toBe(first)
+	})
+}

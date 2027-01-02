@@ -12,7 +12,6 @@ overrides:
 
 # Paquets autorisés à lancer leur script d'installation.
 allowBuilds:
-  '@tsparticles/engine': true
   esbuild: true
   sharp: true
   unrs-resolver: true
